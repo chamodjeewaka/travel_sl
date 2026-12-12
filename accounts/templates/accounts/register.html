@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | TravelMate</title>
+    <link rel="stylesheet" href="{% static 'accounts/auth.css' %}">
+    <script src="{% static 'accounts/auth.js' %}" defer></script>
+</head>
+<body class="auth-page">
+    <div class="background-overlay"></div>
+
+    <header class="auth-nav">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-icon">✈</span> Travel<span>Mate</span></a>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'home' %}#destinations">Destinations</a>
+            <a href="{% url 'home' %}#about">About</a>
+        </nav>
+        <a class="nav-home" href="{% url 'home' %}">⌂ Back to Home</a>
+    </header>
+
+    <main class="auth-wrap register-wrap">
+        <section class="auth-card register-card">
+            <div class="auth-heading compact-heading">
+                <div class="big-icon">✦</div>
+                <p class="eyebrow">START YOUR ADVENTURE</p>
+                <h1>Create your account</h1>
+                <p class="subheading">Join TravelMate and explore the world</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}" enctype="multipart/form-data"
+                  class="auth-form register-form" id="registerForm">
+                {% csrf_token %}
+
+                <div class="profile-upload">
+                    <div class="avatar-preview" id="avatarPreview">＋</div>
+                    <div>
+                        <label for="profile_picture">Profile picture <span class="optional">(optional)</span></label>
+                        <input id="profile_picture" name="profile_picture" type="file"
+                               accept="image/*" class="file-input">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="full_name">Full name</label>
+                        <input id="full_name" name="full_name" type="text"
+                               placeholder="Your full name" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text"
+                               placeholder="Choose a username" autocomplete="username" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="country">Country</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select your country</option>
+                            <option>Sri Lanka</option>
+                            <option>India</option>
+                            <option>United Kingdom</option>
+                            <option>United States</option>
+                            <option>Australia</option>
+                            <option>Canada</option>
+                            <option>Germany</option>
+                            <option>France</option>
+                            <option>Japan</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Phone number <span class="optional">(optional)</span></label>
+                        <input id="phone" name="phone" type="tel"
+                               placeholder="+94 7X XXX XXXX" autocomplete="tel">
+                    </div>
+
+                    <div class="field full-field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email"
+                               placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input id="password" name="password" type="password"
+                                   placeholder="At least 8 characters" minlength="8"
+                                   autocomplete="new-password" required>
+                            <button class="toggle-password" type="button" data-toggle="password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm_password">Confirm password</label>
+                        <div class="password-wrap">
+                            <input id="confirm_password" name="confirm_password" type="password"
+                                   placeholder="Re-enter password" minlength="8"
+                                   autocomplete="new-password" required>
+                            <button class="toggle-password" type="button" data-toggle="confirm_password">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="form-hint" id="passwordMessage">Use at least 8 characters for your password.</p>
+
+                <label class="terms">
+                    <input type="checkbox" name="terms" required>
+                    <span>I agree to the Terms &amp; Conditions and Privacy Policy.</span>
+                </label>
+
+                <button class="primary-btn" type="submit">Create Account <span>→</span></button>
+            </form>
+
+            <p class="switch-auth">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+            <p class="auth-footer">Discover. Explore. Experience.</p>
+        </section>
+    </main>
+</body>
+</html>

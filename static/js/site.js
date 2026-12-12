@@ -1,0 +1,1 @@
+const navToggle=document.getElementById('navToggle');const mainNav=document.getElementById('mainNav');if(navToggle&&mainNav){navToggle.addEventListener('click',()=>mainNav.classList.toggle('open'));}setTimeout(()=>{document.querySelectorAll('.message').forEach(m=>{m.style.transition='opacity .5s';m.style.opacity='0';setTimeout(()=>m.remove(),550);});},5000);
